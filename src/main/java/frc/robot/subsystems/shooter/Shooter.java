@@ -367,9 +367,9 @@ public class Shooter extends SubsystemBase
     else
       target.speed = switch (target.state)
       {
-        case Manual -> target.speed;
+        case Manual, Hub -> Interpolation.flywheelSpeedHub.get(target.distance);
         case Point -> Interpolation.flywheelSpeedLow.get(target.distance);
-        case Hub -> Interpolation.flywheelSpeedHub.get(target.distance);
+        //case Hub -> Interpolation.flywheelSpeedHub.get(target.distance);
         case Vision -> FlywheelConstants.idleSpeed;
       };
 
