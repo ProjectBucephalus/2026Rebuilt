@@ -299,7 +299,8 @@ public final class FieldUtils
    */
   public static boolean inAllianceZone(Translation2d pos) 
   {
-    if (PBDash.DISPLAY.get()) return true;
+    // If the robot is in Display mode, or Vision is turned off, always allow shooting
+    if (PBDash.DISPLAY.get() || !PBDash.IO_LL.get()) return true;
 
     return switch (getAlliance())
     {
