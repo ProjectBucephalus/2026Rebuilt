@@ -514,7 +514,7 @@ public class Robot extends TimedRobot
   {
     FieldUtils.updateAlliance();
     
-    if (state.swerve.Pose.getTranslation().equals(Translation2d.kZero))
+    if (Conversions.atTranslation(state.swerve.Pose.getTranslation(),Translation2d.kZero))
       s_Swerve.resetPose
       (
         switch (FieldUtils.getAlliance()) 
